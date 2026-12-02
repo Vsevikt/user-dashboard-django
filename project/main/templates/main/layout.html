@@ -1,0 +1,61 @@
+{% load static %}
+<html lang="{% if language == 'uk' %}uk{% else %}en{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}MyAccount{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+
+<body class="{{ theme }}">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            MyAccount
+        </a>
+
+        <div class="navbar-nav">
+            <a class="nav-link text-white" href="{% url 'home' %}">
+                {% if language == 'uk' %}
+                    Головна
+                {% else %}
+                    Home
+                {% endif %}
+            </a>
+
+            <a class="nav-link text-white" href="{% url 'statistics' %}">
+                {% if language == 'uk' %}
+                    Статистика
+                {% else %}
+                    Statistics
+                {% endif %}
+            </a>
+        </div>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white"
+               href="{% url 'change_language' 'uk' %}">
+                Українська
+            </a>
+
+            <a class="nav-link text-white"
+               href="{% url 'change_language' 'en' %}">
+                English
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script src="{% static 'main/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'main/js/script.js' %}"></script>
+
+</body>
+</html>

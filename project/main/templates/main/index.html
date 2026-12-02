@@ -1,0 +1,134 @@
+{% extends 'main/layout.html' %}
+{% load name_filters %}
+
+{% block title %}
+    {% if language == 'uk' %}Головна{% else %}Home{% endif %}
+{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <section class="welcome-card p-5 rounded shadow-sm mb-4">
+        {% if username %}
+            <h1>
+                {% if language == 'uk' %}
+                    Вітаємо, {{ username|name_to_dative }}! Радий знову вас бачити!
+                {% else %}
+                    Welcome, {{ username }}! Good to see you again!
+                {% endif %}
+            </h1>
+        {% else %}
+            <h1>
+                {% if language == 'uk' %}
+                    Вітаємо у вашому особистому кабінеті!
+                {% else %}
+                    Welcome to your personal account!
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if language == 'uk' %}
+                    Будь ласка, введіть своє ім'я.
+                {% else %}
+                    Please enter your name.
+                {% endif %}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-group mt-3">
+                    <input type="text"
+                           name="username"
+                           class="form-control"
+                           placeholder="{% if language == 'uk' %}Ваше ім'я{% else %}Your name{% endif %}"
+                           required>
+
+                    <button class="btn btn-primary">
+                        {% if language == 'uk' %}Зберегти{% else %}Save{% endif %}
+                    </button>
+                </div>
+            </form>
+        {% endif %}
+    </section>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}Профіль{% else %}Profile{% endif %}
+                    </h4>
+
+                    {% if username %}
+                        <h3>
+                            {% if language == 'uk' %}
+                                Вітаємо, {{ username|name_to_dative }}!
+                            {% else %}
+                                Welcome, {{ username }}!
+                            {% endif %}
+                        </h3>
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'delete_username' %}">
+                        {% csrf_token %}
+                        <button class="btn btn-danger btn-sm">
+                            {% if language == 'uk' %}
+                                Видалити ім'я
+                            {% else %}
+                                Delete name
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" id="settings">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}Налаштування{% else %}Settings{% endif %}
+                    </h4>
+
+                    <p>
+                        {% if language == 'uk' %}Тема оформлення:{% else %}Theme:{% endif %}
+                    </p>
+
+                    <a href="{% url 'change_theme' 'light' %}"
+                       class="btn btn-outline-primary btn-sm">
+                        {% if language == 'uk' %}Світла{% else %}Light{% endif %}
+                    </a>
+
+                    <a href="{% url 'change_theme' 'dark' %}"
+                       class="btn btn-outline-dark btn-sm">
+                        {% if language == 'uk' %}Темна{% else %}Dark{% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" id="history">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}
+                            Історія відвідувань
+                        {% else %}
+                            Visit history
+                        {% endif %}
+                    </h4>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Кількість відвідувань:
+                        {% else %}
+                            Number of visits:
+                        {% endif %}
+
+                        <strong>{{ request.visit_count }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

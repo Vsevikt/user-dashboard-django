@@ -1,0 +1,52 @@
+﻿body {
+    background-color: #f4f6fa;
+    color: #212529;
+    transition: 0.3s;
+    min-height: 100vh;
+}
+
+.welcome-card {
+    background-color: white;
+}
+
+.welcome-card h1 {
+    color: #263b80;
+    font-size: 30px;
+}
+
+.dashboard-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.dashboard-card h4 {
+    margin-bottom: 20px;
+    color: #263b80;
+}
+
+footer {
+    margin-top: 40px;
+    background-color: #263b80;
+    color: white;
+}
+
+body.dark {
+    background-color: #171923;
+    color: #f1f1f1;
+}
+
+body.dark .welcome-card,
+body.dark .dashboard-card {
+    background-color: #292d3e;
+    color: white;
+}
+
+body.dark .welcome-card h1,
+body.dark .dashboard-card h4 {
+    color: #aab8ff;
+}
+
+body.dark footer {
+    background-color: #10121c;
+}

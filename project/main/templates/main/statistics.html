@@ -1,0 +1,130 @@
+{% extends 'main/layout.html' %}
+{% load name_filters %}
+
+{% block title %}
+    {% if language == 'uk' %}Статистика{% else %}Statistics{% endif %}
+{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <section class="welcome-card p-5 rounded shadow-sm mb-4">
+        <h1>
+            {% if language == 'uk' %}
+                Статистика користувача
+            {% else %}
+                User Statistics
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if language == 'uk' %}
+                Перегляд інформації про ваш особистий кабінет.
+            {% else %}
+                View information about your personal account.
+            {% endif %}
+        </p>
+    </section>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}Профіль{% else %}Profile{% endif %}
+                    </h4>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Ім'я користувача:
+                        {% else %}
+                            Username:
+                        {% endif %}
+
+                        <strong>
+                            {% if username %}
+                                {% if language == 'uk' %}
+                                    {{ username|name_to_dative }}
+                                {% else %}
+                                    {{ username }}
+                                {% endif %}
+                            {% else %}
+                                {% if language == 'uk' %}Не вказано{% else %}Not specified{% endif %}
+                            {% endif %}
+                        </strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}
+                            Історія відвідувань
+                        {% else %}
+                            Visit history
+                        {% endif %}
+                    </h4>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Загальна кількість відвідувань:
+                        {% else %}
+                            Total visits:
+                        {% endif %}
+
+                        <strong>{{ visit_count }}</strong>
+                    </p>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Дата останнього відвідування:
+                        {% else %}
+                            Last visit:
+                        {% endif %}
+
+                        <strong>{{ last_visit }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}Налаштування{% else %}Settings{% endif %}
+                    </h4>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Поточна тема оформлення:
+                        {% else %}
+                            Current theme:
+                        {% endif %}
+
+                        <strong>
+                            {% if theme == 'light' %}
+                                {% if language == 'uk' %}Світла{% else %}Light{% endif %}
+                            {% else %}
+                                {% if language == 'uk' %}Темна{% else %}Dark{% endif %}
+                            {% endif %}
+                        </strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            {% if language == 'uk' %}
+                На головну
+            {% else %}
+                Home
+            {% endif %}
+        </a>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+    {% if language == 'uk' %}Правила сайту{% else %}Website Rules{% endif %}
+{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <section class="welcome-card p-5 rounded shadow-sm mb-4">
+        <h1>
+            {% if language == 'uk' %}
+                Правила користування сайтом
+            {% else %}
+                Website Terms of Use
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if language == 'uk' %}
+                Перед використанням сайту ознайомтеся з правилами.
+            {% else %}
+                Please read the rules before using the website.
+            {% endif %}
+        </p>
+    </section>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card dashboard-card h-100">
+                <div class="card-body">
+                    <h4>
+                        {% if language == 'uk' %}
+                            Умови користування
+                        {% else %}
+                            Terms of Use
+                        {% endif %}
+                    </h4>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Використовуючи цей сайт, ви погоджуєтеся з правилами його використання.
+                        {% else %}
+                            By using this website, you agree to its terms of use.
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Ваші налаштування та ім'я зберігаються у файлах Cookies вашого браузера.
+                        {% else %}
+                            Your settings and username are stored in your browser's Cookies.
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Ви можете змінювати тему оформлення та мову сайту в будь-який час.
+                        {% else %}
+                            You can change the website theme and language at any time.
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        {% if language == 'uk' %}
+                            Продовжуючи користуватися сайтом, ви підтверджуєте свою згоду з цими правилами.
+                        {% else %}
+                            By continuing to use the website, you confirm that you agree to these rules.
+                        {% endif %}
+                    </p>
+
+                    <form method="POST" action="{% url 'accept_rules' %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-primary mt-3">
+                            {% if language == 'uk' %}
+                                Приймаю правила
+                            {% else %}
+                                I accept the rules
+                            {% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
